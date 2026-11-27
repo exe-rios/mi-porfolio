@@ -40,7 +40,7 @@ export function Contacto() {
 
         {/* Botón de LinkedIn */}
         <a 
-          href="https://www.linkedin.com/in/exequiel-rios-465343252" 
+          href="https://www.linkedin.com/in/exequiel-rios/" 
           target="_blank" 
           rel="noopener noreferrer"
           style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: 'clamp(0.7rem, 2.5vw, 0.8rem) clamp(1.05rem, 4vw, 1.5rem)', backgroundColor: '#0a66c2', color: '#fff', textDecoration: 'none', borderRadius: '5px', fontWeight: 'bold' }}>

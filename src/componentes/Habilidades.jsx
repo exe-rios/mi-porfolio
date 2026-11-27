@@ -1,37 +1,39 @@
 // Importamos los logos de las tecnologías
 import { FaPython, FaJava, FaDatabase, FaReact, FaJs, FaHtml5, FaCss3Alt, FaGitAlt, FaDesktop, FaVial, FaCogs, FaNodeJs } from 'react-icons/fa';
-import { SiTypescript } from 'react-icons/si';
+import { SiTypescript, SiPostgresql, SiExpress, SiElectron, SiVite } from 'react-icons/si';
 
 export function Habilidades() {
-  // Ahora cada habilidad es un objeto con su nombre y su ícono a color
   const categorias = [
     {
-      titulo: "Backend & Datos",
+      titulo: "Backend & Bases de Datos",
       skills: [
+        { nombre: "Node.js", icono: <FaNodeJs color="#339933" /> },
+        { nombre: "Express", icono: <SiExpress color="#ffffff" /> },
+        { nombre: "PostgreSQL", icono: <SiPostgresql color="#4169E1" /> },
+        { nombre: "SQL / PL/pgSQL", icono: <FaDatabase color="#336791" /> },
         { nombre: "Python", icono: <FaPython color="#3776AB" /> },
-        { nombre: "Java", icono: <FaJava color="#ED8B00" /> },
-        { nombre: "SQL", icono: <FaDatabase color="#336791" /> },
-        { nombre: "TypeScript", icono: <SiTypescript color="#3178C6" /> }
+        { nombre: "Java", icono: <FaJava color="#ED8B00" /> }
       ]
     },
     {
-      titulo: "Frontend & Web",
+      titulo: "Frontend & Desktop",
       skills: [
+        { nombre: "TypeScript", icono: <SiTypescript color="#3178C6" /> },
         { nombre: "React", icono: <FaReact color="#61DAFB" /> },
+        { nombre: "Electron", icono: <SiElectron color="#47848F" /> },
         { nombre: "JavaScript", icono: <FaJs color="#F7DF1E" /> },
-        { nombre: "HTML5", icono: <FaHtml5 color="#E34F26" /> },
-        { nombre: "CSS3", icono: <FaCss3Alt color="#1572B6" /> },
-        { nombre: "Vite", icono: <FaCogs color="#646CFF" /> },
-        { nombre: "Node.js", icono: <FaNodeJs color="#339933" /> }
+        { nombre: "Vite", icono: <SiVite color="#646CFF" /> },
+        { nombre: "HTML5 & CSS3", icono: <FaHtml5 color="#E34F26" /> }
       ]
     },
     {
-      titulo: "Herramientas & Prácticas",
+      titulo: "Calidad & Herramientas",
       skills: [
-        { nombre: "Git", icono: <FaGitAlt color="#F05032" /> },
+        { nombre: "Git & GitHub", icono: <FaGitAlt color="#F05032" /> },
+        { nombre: "Vitest / Testing", icono: <FaVial color="#28A745" /> },
+        { nombre: "APIs REST & JWT", icono: <FaCogs color="#646CFF" /> },
         { nombre: "PyQt6 / Tkinter", icono: <FaDesktop color="#bbb" /> },
-        { nombre: "Testing", icono: <FaVial color="#28A745" /> },
-        { nombre: "Arquitectura CRUD", icono: <FaCogs color="#bbb" /> }
+        { nombre: "CSS Responsivo", icono: <FaCss3Alt color="#1572B6" /> }
       ]
     }
   ];
