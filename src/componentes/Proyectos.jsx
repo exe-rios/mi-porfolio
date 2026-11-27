@@ -1,47 +1,46 @@
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import { FaGithub } from 'react-icons/fa';
 
 export function Proyectos() {
   const listaProyectos = [
     {
-      titulo: "BikeSystem — Gestión Comercial y Taller",
-      etiqueta: "En producción · Cliente real",
+      titulo: "BikeSystem (Gestión Comercial y Taller)",
+      etiqueta: "En producción | Cliente real",
       descripcion:
-        "Sistema integral en arquitectura Monorepo para una bicicletería y taller mecánico real: punto de venta, stock, tablero Kanban de reparaciones, proveedores, auditoría y métricas financieras. Migrado de SQLite a PostgreSQL 16, con seguridad JWT/bcrypt, 67 tests automatizados (Vitest + Supertest) y auto-actualizaciones vía GitHub Releases.",
+        "Sistema de gestión para una bicicletería y taller mecánico que se usa a diario. Incluye punto de venta, control de stock, tablero de reparaciones, gestión de clientes, proveedores y reportes financieros. Desarrollado con React, TypeScript, Electron, Node.js, Express y PostgreSQL (migrado desde SQLite), con 67 tests automatizados y actualizaciones automáticas mediante GitHub Releases.",
       tecnologias: ["React 19", "TypeScript", "Electron", "Node.js", "Express 5", "PostgreSQL", "Vitest"],
       repoUrl: "https://github.com/exe-rios/BikeSystem"
     },
     {
-      titulo: "Gaming Retention & Churn Analysis",
-      etiqueta: "Python ETL · Datos Reales (n=558)",
+      titulo: "Análisis de Retención y Abandono en Videojuegos",
+      etiqueta: "Python | Análisis de datos",
       descripcion:
-        "Pipeline reproducible en Python para auditar, limpiar y analizar una encuesta real de 558 jugadores. Detecta y normaliza 90 inconsistencias de casing, recupera automáticamente 170 registros con columnas desplazadas, genera 6 gráficos en 300 DPI e incluye pruebas unitarias de integridad.",
-      tecnologias: ["Python", "Pandas", "Matplotlib", "Seaborn", "ETL", "Unittest"],
+        "Scripts en Python para depurar y analizar una encuesta real respondida por 558 jugadores. El proceso unifica diferencias de mayúsculas y minúsculas, detecta y recupera 170 registros que tenían columnas corridas en el Excel original, genera 6 gráficos y valida los datos con pruebas unitarias.",
+      tecnologias: ["Python", "Pandas", "Matplotlib", "Seaborn", "Unittest"],
       repoUrl: "https://github.com/exe-rios/gaming-retention-analysis"
     },
     {
       titulo: "Sistema de Gestión Hotelera",
-      etiqueta: "App de Escritorio · Python",
+      etiqueta: "Python | App de escritorio",
       descripcion:
-        "Aplicación de escritorio con interfaz gráfica (GUI) para la administración de un hotel. Incluye operaciones CRUD completas para gestión de reservas, registro de huéspedes y control del estado de habitaciones con persistencia en JSON.",
+        "Aplicación de escritorio con interfaz gráfica hecha en Python y Tkinter para administrar un hotel. Permite cargar reservas, registrar huéspedes y controlar el estado de las habitaciones guardando los datos en JSON.",
       tecnologias: ["Python", "Tkinter", "JSON", "CRUD"],
       repoUrl: "https://github.com/exe-rios/gestion-hotelera"
     },
     {
-      titulo: "Modelado y Programación de Base de Datos",
-      etiqueta: "PostgreSQL · PL/pgSQL",
+      titulo: "Base de Datos Relacional (BD II)",
+      etiqueta: "PostgreSQL | PL/pgSQL",
       descripcion:
-        "Diseño e implementación de una base de datos relacional completa: diagrama entidad-relación (DER), scripts DDL y DML, vistas, procedimientos almacenados, triggers y control de permisos (DCL).",
-      tecnologias: ["PostgreSQL", "PL/pgSQL", "SQL", "Triggers & Vistas"],
+        "Trabajo práctico de diseño e implementación de una base de datos relacional completa: diagrama entidad-relación, creación de tablas, carga de datos, vistas, procedimientos almacenados, triggers y control de permisos.",
+      tecnologias: ["PostgreSQL", "PL/pgSQL", "SQL", "Triggers y Vistas"],
       repoUrl: "https://github.com/exe-rios/base-de-datos-II"
     },
     {
-      titulo: "Portfolio Web Personal (SPA)",
-      etiqueta: "Frontend · Mobile First",
+      titulo: "Portfolio Web Personal",
+      etiqueta: "Frontend | React",
       descripcion:
-        "Single Page Application responsiva construida desde cero para presentar mi perfil, proyectos y stack técnico, con diseño minimalista, animaciones CSS y partículas interactivas.",
+        "Sitio web personal hecho desde cero con React y Vite para mostrar mis proyectos, tecnologías y formas de contacto, con diseño adaptable a celular y fondo interactivo.",
       tecnologias: ["React", "Vite", "JavaScript", "CSS3", "HTML5"],
-      repoUrl: "https://github.com/exe-rios/mi-porfolio",
-      demoUrl: "https://exe-rios.github.io/mi-porfolio/"
+      repoUrl: "https://github.com/exe-rios/mi-porfolio"
     }
   ];
 
@@ -153,28 +152,6 @@ export function Proyectos() {
               >
                 <FaGithub /> Ver en GitHub
               </a>
-
-              {proyecto.demoUrl && (
-                <a
-                  href={proyecto.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    padding: '0.5rem 0.95rem',
-                    backgroundColor: '#646cff',
-                    color: '#fff',
-                    textDecoration: 'none',
-                    borderRadius: '6px',
-                    fontSize: '0.88rem',
-                    fontWeight: 'bold',
-                  }}
-                >
-                  <FaExternalLinkAlt /> Ver Demo
-                </a>
-              )}
             </div>
           </div>
         ))}
