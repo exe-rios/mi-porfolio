@@ -11,6 +11,14 @@ export function Proyectos() {
       repoUrl: "https://github.com/exe-rios/BikeSystem"
     },
     {
+      titulo: "Gaming Retention & Churn Analysis",
+      etiqueta: "Python ETL · Datos Reales (n=558)",
+      descripcion:
+        "Pipeline reproducible en Python para auditar, limpiar y analizar una encuesta real de 558 jugadores. Detecta y normaliza 90 inconsistencias de casing, recupera automáticamente 170 registros con columnas desplazadas, genera 6 gráficos en 300 DPI e incluye pruebas unitarias de integridad.",
+      tecnologias: ["Python", "Pandas", "Matplotlib", "Seaborn", "ETL", "Unittest"],
+      repoUrl: "https://github.com/exe-rios/gaming-retention-analysis"
+    },
+    {
       titulo: "Sistema de Gestión Hotelera",
       etiqueta: "App de Escritorio · Python",
       descripcion:
