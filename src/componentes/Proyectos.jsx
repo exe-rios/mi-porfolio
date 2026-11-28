@@ -6,7 +6,7 @@ export function Proyectos() {
       titulo: "BikeSystem (Gestión Comercial y Taller)",
       etiqueta: "En producción | Cliente real",
       descripcion:
-        "Sistema de gestión para una bicicletería y taller mecánico que se usa a diario. Incluye punto de venta, control de stock, tablero de reparaciones, gestión de clientes, proveedores y reportes financieros. Desarrollado con React, TypeScript, Electron, Node.js, Express y PostgreSQL (migrado desde SQLite), con 67 tests automatizados y actualizaciones automáticas mediante GitHub Releases.",
+        "Sistema de gestión para una bicicletería y taller mecánico que se usa a diario. Incluye punto de venta, garantías, control de stock, tablero Kanban de reparaciones, gestión de clientes, proveedores y reportes financieros. Desarrollado en monorepo con React, TypeScript, Electron, Node.js, Express y PostgreSQL 16, con 67 tests automatizados y actualizaciones automáticas mediante GitHub Releases.",
       tecnologias: ["React 19", "TypeScript", "Electron", "Node.js", "Express 5", "PostgreSQL", "Vitest"],
       repoUrl: "https://github.com/exe-rios/BikeSystem"
     },
