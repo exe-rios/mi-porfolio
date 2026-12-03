@@ -40,14 +40,6 @@ export function Proyectos() {
       repoUrl: "https://github.com/exe-rios/base-de-datos-II"
     },
     {
-      titulo: "Sistema de Gestión Hotelera",
-      etiqueta: "Python | App de escritorio",
-      descripcion:
-        "Aplicación de escritorio orientada a la administración de reservas, registro de huéspedes y control de disponibilidad y estado de habitaciones con persistencia en JSON.",
-      tecnologias: ["Python", "Tkinter", "JSON", "CRUD"],
-      repoUrl: "https://github.com/exe-rios/gestion-hotelera"
-    },
-    {
       titulo: "Portfolio Web Personal",
       etiqueta: "Frontend | React",
       descripcion:
