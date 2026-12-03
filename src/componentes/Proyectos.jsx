@@ -20,8 +20,7 @@ export function Proyectos() {
       descripcion:
         "Sistema integral en arquitectura monorepo que digitaliza la operación diaria de una bicicletería y taller mecánico: Punto de Venta (POS), inventario, tablero Kanban de reparaciones, clientes, proveedores, auditoría y reportes financieros. Desarrollado con React 19, TypeScript, Node.js, Express 5 y PostgreSQL 16 (triggers e índices GIN), respaldado por pruebas con Vitest/Supertest, CI en GitHub Actions y entorno web containerizado con Docker Compose y Nginx.",
       tecnologias: ["TypeScript", "React 19", "Node.js", "Express 5", "PostgreSQL 16", "Docker", "Nginx", "Vitest"],
-      demoUrl: "https://drive.google.com/file/d/1WuWAjSJZ0a3-aqpyMA56JtNVwKrb8a1M/view?usp=vids_web",
-      demoEmbedUrl: "https://drive.google.com/file/d/1WuWAjSJZ0a3-aqpyMA56JtNVwKrb8a1M/preview",
+      demoUrl: `${import.meta.env.BASE_URL}bikesystem-demo.mp4`,
       repoUrl: "https://github.com/exe-rios/BikeSystem"
     },
     {
@@ -146,7 +145,7 @@ export function Proyectos() {
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #3a3a3a' }}>
-              {proyecto.demoEmbedUrl && (
+              {proyecto.demoUrl && (
                 <button
                   type="button"
                   onClick={() => setVideoActivo(proyecto)}
@@ -253,7 +252,7 @@ export function Proyectos() {
                       textDecoration: 'none',
                     }}
                   >
-                    <FaExternalLinkAlt /> Abrir en Drive
+                    <FaExternalLinkAlt /> Pantalla completa / Abrir
                   </a>
                 )}
                 <button
@@ -277,18 +276,17 @@ export function Proyectos() {
               </div>
             </div>
 
-            <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', backgroundColor: '#000' }}>
-              <iframe
-                src={videoActivo.demoEmbedUrl}
-                title={`Demo de ${videoActivo.titulo}`}
-                allow="autoplay; fullscreen"
-                allowFullScreen
+            <div style={{ width: '100%', backgroundColor: '#000', display: 'flex', justifyContent: 'center' }}>
+              <video
+                src={videoActivo.demoUrl}
+                controls
+                autoPlay
+                playsInline
                 style={{
-                  position: 'absolute',
-                  inset: 0,
                   width: '100%',
-                  height: '100%',
-                  border: 0,
+                  maxHeight: '78vh',
+                  display: 'block',
+                  backgroundColor: '#000',
                 }}
               />
             </div>
