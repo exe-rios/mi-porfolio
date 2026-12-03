@@ -18,8 +18,8 @@ export function Proyectos() {
       titulo: "BikeSystem (Gestión Comercial y Taller)",
       etiqueta: "En producción | Cliente real",
       descripcion:
-        "Sistema integral en arquitectura monorepo que digitaliza la operación diaria de una bicicletería y taller mecánico: Punto de Venta (POS), inventario, tablero Kanban de reparaciones, clientes, proveedores, auditoría y reportes financieros. Desarrollado con React 19, TypeScript, Node.js, Express 5 y PostgreSQL 16 (triggers e índices GIN), respaldado por pruebas con Vitest/Supertest, CI en GitHub Actions y entorno web containerizado con Docker Compose y Nginx.",
-      tecnologias: ["TypeScript", "React 19", "Node.js", "Express 5", "PostgreSQL 16", "Docker", "Nginx", "Vitest"],
+        "Sistema desktop en arquitectura monorepo que digitaliza la operación diaria de una bicicletería y taller mecánico real: Punto de Venta (POS), inventario, tablero Kanban de reparaciones, clientes, proveedores, auditoría y reportes financieros. Desarrollado con React 19, TypeScript, Electron, Node.js, Express 5 y PostgreSQL 16 (triggers e índices GIN), con 67 pruebas automatizadas (Vitest/Supertest) y GitHub Releases. Paralelamente mantengo una versión web demo con Docker Compose, Nginx, CI en GitHub Actions y datos ficticios para desarrollo y pruebas.",
+      tecnologias: ["TypeScript", "React 19", "Electron", "Node.js", "Express 5", "PostgreSQL 16", "Docker", "Nginx", "Vitest"],
       demoUrl: `${import.meta.env.BASE_URL}bikesystem-demo.mp4`,
       repoUrl: "https://github.com/exe-rios/BikeSystem"
     },
