@@ -1,9 +1,20 @@
 // Importamos los logos de las tecnologías
-import { FaPython, FaJava, FaDatabase, FaReact, FaJs, FaHtml5, FaCss3Alt, FaGitAlt, FaDesktop, FaVial, FaCogs, FaNodeJs } from 'react-icons/fa';
-import { SiTypescript, SiPostgresql, SiExpress, SiElectron, SiVite } from 'react-icons/si';
+import { FaPython, FaDatabase, FaReact, FaJs, FaHtml5, FaGitAlt, FaVial, FaCogs, FaNodeJs, FaDocker } from 'react-icons/fa';
+import { SiTypescript, SiPostgresql, SiExpress, SiElectron, SiVite, SiNginx, SiGithubactions } from 'react-icons/si';
 
 export function Habilidades() {
   const categorias = [
+    {
+      titulo: "Frontend",
+      skills: [
+        { nombre: "TypeScript", icono: <SiTypescript color="#3178C6" /> },
+        { nombre: "React", icono: <FaReact color="#61DAFB" /> },
+        { nombre: "JavaScript (ES6+)", icono: <FaJs color="#F7DF1E" /> },
+        { nombre: "Vite", icono: <SiVite color="#646CFF" /> },
+        { nombre: "Electron", icono: <SiElectron color="#47848F" /> },
+        { nombre: "HTML5 & CSS3", icono: <FaHtml5 color="#E34F26" /> }
+      ]
+    },
     {
       titulo: "Backend & Bases de Datos",
       skills: [
@@ -11,29 +22,18 @@ export function Habilidades() {
         { nombre: "Express", icono: <SiExpress color="#ffffff" /> },
         { nombre: "PostgreSQL", icono: <SiPostgresql color="#4169E1" /> },
         { nombre: "SQL / PL/pgSQL", icono: <FaDatabase color="#336791" /> },
-        { nombre: "Python", icono: <FaPython color="#3776AB" /> },
-        { nombre: "Java", icono: <FaJava color="#ED8B00" /> }
-      ]
-    },
-    {
-      titulo: "Frontend & Desktop",
-      skills: [
-        { nombre: "TypeScript", icono: <SiTypescript color="#3178C6" /> },
-        { nombre: "React", icono: <FaReact color="#61DAFB" /> },
-        { nombre: "Electron", icono: <SiElectron color="#47848F" /> },
-        { nombre: "JavaScript", icono: <FaJs color="#F7DF1E" /> },
-        { nombre: "Vite", icono: <SiVite color="#646CFF" /> },
-        { nombre: "HTML5 & CSS3", icono: <FaHtml5 color="#E34F26" /> }
-      ]
-    },
-    {
-      titulo: "Calidad & Herramientas",
-      skills: [
-        { nombre: "Git & GitHub", icono: <FaGitAlt color="#F05032" /> },
-        { nombre: "Vitest / Testing", icono: <FaVial color="#28A745" /> },
         { nombre: "APIs REST & JWT", icono: <FaCogs color="#646CFF" /> },
-        { nombre: "PyQt6 / Tkinter", icono: <FaDesktop color="#bbb" /> },
-        { nombre: "CSS Responsivo", icono: <FaCss3Alt color="#1572B6" /> }
+        { nombre: "Python", icono: <FaPython color="#3776AB" /> }
+      ]
+    },
+    {
+      titulo: "Infraestructura & Testing",
+      skills: [
+        { nombre: "Docker & Compose", icono: <FaDocker color="#2496ED" /> },
+        { nombre: "Nginx (Proxy)", icono: <SiNginx color="#009639" /> },
+        { nombre: "GitHub Actions CI", icono: <SiGithubactions color="#2088FF" /> },
+        { nombre: "Vitest / Supertest", icono: <FaVial color="#28A745" /> },
+        { nombre: "Git & GitHub", icono: <FaGitAlt color="#F05032" /> }
       ]
     }
   ];
@@ -59,7 +59,7 @@ export function Habilidades() {
       >
         Habilidades Técnicas
       </h2>
-      
+
       <div
         style={{
           display: 'grid',
@@ -78,11 +78,10 @@ export function Habilidades() {
               border: '1px solid #333',
             }}
           >
-            
             <h3 style={{ fontSize: '1.4rem', marginBottom: '1.5rem', color: '#fff', textAlign: 'center', borderBottom: '1px solid #333', paddingBottom: '1rem' }}>
               {cat.titulo}
             </h3>
-            
+
             {/* Grilla interna adaptable (evita overflow en pantallas angostas) */}
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '1rem' }}>
               {cat.skills.map((skill, i) => (
@@ -109,10 +108,9 @@ export function Habilidades() {
                 </div>
               ))}
             </div>
-
           </div>
         ))}
       </div>
     </section>
-  )
+  );
 }

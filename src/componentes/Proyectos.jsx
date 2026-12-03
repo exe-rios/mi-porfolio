@@ -1,44 +1,58 @@
-import { FaGithub } from 'react-icons/fa';
+import { useEffect, useState } from 'react';
+import { FaGithub, FaPlayCircle, FaTimes, FaExternalLinkAlt } from 'react-icons/fa';
 
 export function Proyectos() {
+  const [videoActivo, setVideoActivo] = useState(null);
+
+  useEffect(() => {
+    if (!videoActivo) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setVideoActivo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [videoActivo]);
+
   const listaProyectos = [
     {
       titulo: "BikeSystem (Gestión Comercial y Taller)",
       etiqueta: "En producción | Cliente real",
       descripcion:
-        "Sistema de gestión para una bicicletería y taller mecánico que se usa a diario. Incluye punto de venta, garantías, control de stock, tablero Kanban de reparaciones, gestión de clientes, proveedores y reportes financieros. Desarrollado en monorepo con React, TypeScript, Electron, Node.js, Express y PostgreSQL 16, con 67 tests automatizados y actualizaciones automáticas mediante GitHub Releases.",
-      tecnologias: ["React 19", "TypeScript", "Electron", "Node.js", "Express 5", "PostgreSQL", "Vitest"],
+        "Sistema integral en arquitectura monorepo que digitaliza la operación diaria de una bicicletería y taller mecánico: Punto de Venta (POS), inventario, tablero Kanban de reparaciones, clientes, proveedores, auditoría y reportes financieros. Desarrollado con React 19, TypeScript, Node.js, Express 5 y PostgreSQL 16 (triggers e índices GIN), respaldado por pruebas con Vitest/Supertest, CI en GitHub Actions y entorno web containerizado con Docker Compose y Nginx.",
+      tecnologias: ["TypeScript", "React 19", "Node.js", "Express 5", "PostgreSQL 16", "Docker", "Nginx", "Vitest"],
+      demoUrl: "https://drive.google.com/file/d/1WuWAjSJZ0a3-aqpyMA56JtNVwKrb8a1M/view?usp=vids_web",
+      demoEmbedUrl: "https://drive.google.com/file/d/1WuWAjSJZ0a3-aqpyMA56JtNVwKrb8a1M/preview",
       repoUrl: "https://github.com/exe-rios/BikeSystem"
     },
     {
       titulo: "Análisis de Retención y Abandono en Videojuegos",
       etiqueta: "Python | Análisis de datos",
       descripcion:
-        "Scripts en Python para depurar y analizar una encuesta real respondida por 558 jugadores. El proceso unifica diferencias de mayúsculas y minúsculas, detecta y recupera 170 registros que tenían columnas corridas en el Excel original, genera 6 gráficos y valida los datos con pruebas unitarias.",
+        "Pipeline en Python para depurar y analizar una encuesta real de 558 jugadores. Unifica diferencias de formato, detecta y recupera 170 registros desplazados en el Excel original, genera 6 visualizaciones clave y valida el procesamiento mediante pruebas unitarias.",
       tecnologias: ["Python", "Pandas", "Matplotlib", "Seaborn", "Unittest"],
       repoUrl: "https://github.com/exe-rios/gaming-retention-analysis"
+    },
+    {
+      titulo: "Arquitectura de Base de Datos Relacional",
+      etiqueta: "PostgreSQL | PL/pgSQL",
+      descripcion:
+        "Modelado relacional completo (DER), scripts DDL y DML, vistas, procedimientos almacenados, triggers de integridad y control de permisos por roles (DCL).",
+      tecnologias: ["PostgreSQL", "PL/pgSQL", "SQL", "Triggers y Vistas"],
+      repoUrl: "https://github.com/exe-rios/base-de-datos-II"
     },
     {
       titulo: "Sistema de Gestión Hotelera",
       etiqueta: "Python | App de escritorio",
       descripcion:
-        "Aplicación de escritorio con interfaz gráfica hecha en Python y Tkinter para administrar un hotel. Permite cargar reservas, registrar huéspedes y controlar el estado de las habitaciones guardando los datos en JSON.",
+        "Aplicación de escritorio orientada a la administración de reservas, registro de huéspedes y control de disponibilidad y estado de habitaciones con persistencia en JSON.",
       tecnologias: ["Python", "Tkinter", "JSON", "CRUD"],
       repoUrl: "https://github.com/exe-rios/gestion-hotelera"
-    },
-    {
-      titulo: "Base de Datos Relacional (BD II)",
-      etiqueta: "PostgreSQL | PL/pgSQL",
-      descripcion:
-        "Trabajo práctico de diseño e implementación de una base de datos relacional completa: diagrama entidad-relación, creación de tablas, carga de datos, vistas, procedimientos almacenados, triggers y control de permisos.",
-      tecnologias: ["PostgreSQL", "PL/pgSQL", "SQL", "Triggers y Vistas"],
-      repoUrl: "https://github.com/exe-rios/base-de-datos-II"
     },
     {
       titulo: "Portfolio Web Personal",
       etiqueta: "Frontend | React",
       descripcion:
-        "Sitio web personal hecho desde cero con React y Vite para mostrar mis proyectos, tecnologías y formas de contacto, con diseño adaptable a celular y fondo interactivo.",
+        "Sitio web personal hecho desde cero con React y Vite para presentar proyectos, stack técnico y descarga de CV actualizado, con diseño responsivo (Mobile First).",
       tecnologias: ["React", "Vite", "JavaScript", "CSS3", "HTML5"],
       repoUrl: "https://github.com/exe-rios/mi-porfolio"
     }
@@ -132,30 +146,155 @@ export function Proyectos() {
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #3a3a3a' }}>
-              <a
-                href={proyecto.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.45rem',
-                  padding: '0.5rem 0.95rem',
-                  backgroundColor: '#1a1a1a',
-                  color: '#fff',
-                  textDecoration: 'none',
-                  borderRadius: '6px',
-                  fontSize: '0.88rem',
-                  fontWeight: 'bold',
-                  border: '1px solid #555',
-                }}
-              >
-                <FaGithub /> Ver en GitHub
-              </a>
+              {proyecto.demoEmbedUrl && (
+                <button
+                  type="button"
+                  onClick={() => setVideoActivo(proyecto)}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    padding: '0.5rem 0.95rem',
+                    backgroundColor: '#646cff',
+                    color: '#fff',
+                    borderRadius: '6px',
+                    fontSize: '0.88rem',
+                    fontWeight: 'bold',
+                    border: '1px solid #646cff',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <FaPlayCircle /> Ver Demo
+                </button>
+              )}
+              {proyecto.repoUrl && (
+                <a
+                  href={proyecto.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.45rem',
+                    padding: '0.5rem 0.95rem',
+                    backgroundColor: '#1a1a1a',
+                    color: '#fff',
+                    textDecoration: 'none',
+                    borderRadius: '6px',
+                    fontSize: '0.88rem',
+                    fontWeight: 'bold',
+                    border: '1px solid #555',
+                  }}
+                >
+                  <FaGithub /> Ver en GitHub
+                </a>
+              )}
             </div>
           </div>
         ))}
       </div>
+
+      {/* Modal de reproducción embebida para ver la demo sin salir del portfolio */}
+      {videoActivo && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Demo de ${videoActivo.titulo}`}
+          onClick={() => setVideoActivo(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.82)',
+            backdropFilter: 'blur(4px)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: '1rem',
+            zIndex: 1000,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: '100%',
+              maxWidth: '920px',
+              backgroundColor: '#18181b',
+              borderRadius: '14px',
+              border: '1px solid #3f3f46',
+              overflow: 'hidden',
+              boxShadow: '0 24px 60px rgba(0, 0, 0, 0.65)',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '1rem',
+                padding: '0.85rem 1.15rem',
+                borderBottom: '1px solid #27272a',
+              }}
+            >
+              <strong style={{ color: '#fff', fontSize: '0.98rem' }}>
+                Demo — {videoActivo.titulo}
+              </strong>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                {videoActivo.demoUrl && (
+                  <a
+                    href={videoActivo.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.35rem',
+                      color: '#a5b4fc',
+                      fontSize: '0.82rem',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <FaExternalLinkAlt /> Abrir en Drive
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setVideoActivo(null)}
+                  aria-label="Cerrar demo"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor: '#27272a',
+                    color: '#fff',
+                    border: '1px solid #3f3f46',
+                    borderRadius: '6px',
+                    padding: '0.35rem 0.5rem',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <FaTimes />
+                </button>
+              </div>
+            </div>
+
+            <div style={{ position: 'relative', width: '100%', aspectRatio: '16 / 9', backgroundColor: '#000' }}>
+              <iframe
+                src={videoActivo.demoEmbedUrl}
+                title={`Demo de ${videoActivo.titulo}`}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                style={{
+                  position: 'absolute',
+                  inset: 0,
+                  width: '100%',
+                  height: '100%',
+                  border: 0,
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
-  )
+  );
 }
