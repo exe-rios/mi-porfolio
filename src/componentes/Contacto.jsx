@@ -2,7 +2,7 @@
 import { FaEnvelope, FaLinkedin, FaGithub, FaFileDownload } from 'react-icons/fa';
 
 export function Contacto() {
-  const cvUrl = `${import.meta.env.BASE_URL}Exequiel_Rios_CV.pdf`;
+  const cvUrl = `${import.meta.env.BASE_URL}CV_Exequiel_Rios_FullStack.pdf`;
 
   return (
     <section
@@ -23,7 +23,7 @@ export function Contacto() {
       </p>
       
       <p style={{ color: '#888', marginBottom: '3rem' }}>
-        📍 Esperanza, Santa Fe, Argentina
+        📍 Esperanza, Santa Fe, Argentina · Disponible: remoto / híbrido
       </p>
       
       {/* Contenedor de los botones principales */}

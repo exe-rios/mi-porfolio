@@ -13,12 +13,13 @@ function App() {
 
       <main id="sobre-mi" className="hero-section">
         <h1 className="titulo-principal">Exequiel Rios</h1>
-        <p className="subtitulo">Desarrollador Full-Stack Junior · TypeScript, React, Node.js &amp; PostgreSQL</p>
+        <p className="subtitulo">Desarrollador Full-Stack · TypeScript · React · Node.js · PostgreSQL</p>
         <p className="descripcion">
-          Técnico Superior en Desarrollo de Software (ITEC El Molino) con experiencia diseñando,
-          construyendo y manteniendo sistemas en producción con TypeScript, React, Node.js, Express,
-          PostgreSQL y Docker. Complemento mi perfil técnico con más de 2 años en Soporte Técnico IT,
-          uniendo calidad de código con foco real en el negocio y el usuario final.
+          Técnico Superior en Desarrollo de Software (ITEC El Molino). Junto a un compañero desarrollé
+          BikeSystem como proyecto de tesis para un cliente real, recorriendo el ciclo completo:
+          relevamiento de requisitos, desarrollo, testing, entrega y hoy soporte en producción.
+          Vengo de 2 años en Soporte Técnico IT: sé cómo usa el software un cliente no técnico
+          y cómo resolver un incidente bajo presión.
         </p>
       </main>
       <Habilidades />
