@@ -49,22 +49,13 @@ export function Habilidades() {
         zIndex: 1,
       }}
     >
-      <h2
-        style={{
-          textAlign: 'center',
-          fontSize: 'clamp(1.8rem, 6vw, 2.5rem)',
-          marginBottom: 'clamp(1.75rem, 6vw, 3rem)',
-          color: '#646cff',
-        }}
-      >
-        Habilidades Técnicas
-      </h2>
+      <h2 className="section-title">Habilidades Técnicas</h2>
 
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: '2rem',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))',
+          gap: '1.5rem',
         }}
       >
         {categorias.map((cat, index) => (
@@ -72,13 +63,13 @@ export function Habilidades() {
             key={index}
             className="tarjeta-animada"
             style={{
-              backgroundColor: '#1a1a1a',
-              padding: 'clamp(1.25rem, 4vw, 2rem)',
-              borderRadius: '15px',
-              border: '1px solid #333',
+              backgroundColor: '#191922',
+              padding: 'clamp(1.25rem, 4vw, 1.85rem)',
+              borderRadius: '14px',
+              border: '1px solid #2e2e3a',
             }}
           >
-            <h3 style={{ fontSize: '1.4rem', marginBottom: '1.5rem', color: '#fff', textAlign: 'center', borderBottom: '1px solid #333', paddingBottom: '1rem' }}>
+            <h3 style={{ fontSize: '1.25rem', marginBottom: '1.25rem', color: '#fff', textAlign: 'center', borderBottom: '1px solid #2d2d38', paddingBottom: '0.85rem' }}>
               {cat.titulo}
             </h3>
 

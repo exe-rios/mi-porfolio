@@ -1,9 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { FaGithub, FaPlayCircle, FaTimes, FaExternalLinkAlt } from 'react-icons/fa';
 
-export function Proyectos() {
-  const [videoActivo, setVideoActivo] = useState(null);
-
+export function Proyectos({ videoActivo, setVideoActivo }) {
   useEffect(() => {
     if (!videoActivo) return;
     const onKeyDown = (e) => {
@@ -11,42 +9,46 @@ export function Proyectos() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [videoActivo]);
+  }, [videoActivo, setVideoActivo]);
 
-  const listaProyectos = [
+  const proyectoDestacado = {
+    titulo: 'BikeSystem (Gestión Comercial y Taller)',
+    etiqueta: 'En producción · Cliente real',
+    descripcion:
+      'Sistema de gestión comercial y taller mecánico desarrollado en equipo de 2 para una bicicletería real. Incluye ventas, stock, tablero Kanban de taller, garantías con aviso de primer service, clientes, proveedores y reportes financieros. API REST con autenticación JWT, PostgreSQL 16 con auditoría y roles, 67 tests automatizados, actualizaciones vía GitHub Releases y entorno web reproducible con Docker + Nginx (datos ficticios).',
+    tecnologias: [
+      'TypeScript',
+      'React 19',
+      'Electron',
+      'Node.js',
+      'Express 5',
+      'PostgreSQL 16',
+      'Docker',
+      'Nginx',
+      'Vitest',
+    ],
+    previewImg: `${import.meta.env.BASE_URL}bikesystem-preview.png`,
+    demoUrl: `${import.meta.env.BASE_URL}bikesystem-demo.mp4`,
+    repoUrl: 'https://github.com/exe-rios/BikeSystem',
+  };
+
+  const otrosProyectos = [
     {
-      titulo: "BikeSystem (Gestión Comercial y Taller)",
-      etiqueta: "Tesis | Cliente real en producción",
+      titulo: 'Análisis de Retención y Abandono en Videojuegos',
+      etiqueta: 'Python · Análisis de datos',
       descripcion:
-        "Sistema de gestión para una bicicletería y taller mecánico real, desarrollado en equipo de 2 como proyecto de tesis. Relevamiento y documentación de requisitos en 2025, desarrollo en 2026 (ventas, stock, tablero Kanban de taller, garantías, clientes, proveedores y reportes financieros) con 67 tests automatizados y actualizaciones vía GitHub Releases. Hoy en producción con soporte activo y demo web en Docker + Nginx con datos ficticios.",
-      tecnologias: ["TypeScript", "React 19", "Electron", "Node.js", "Express 5", "PostgreSQL 16", "Docker", "Nginx", "Vitest"],
-      demoUrl: `${import.meta.env.BASE_URL}bikesystem-demo.mp4`,
-      repoUrl: "https://github.com/exe-rios/BikeSystem"
+        'Pipeline en Python para depurar y analizar una encuesta real de 558 jugadores. Unifica diferencias de formato, detecta y recupera 170 registros desplazados en el Excel original, genera 6 visualizaciones clave y valida el procesamiento mediante pruebas unitarias.',
+      tecnologias: ['Python', 'Pandas', 'Matplotlib', 'Seaborn', 'Unittest'],
+      repoUrl: 'https://github.com/exe-rios/gaming-retention-analysis',
     },
     {
-      titulo: "Análisis de Retención y Abandono en Videojuegos",
-      etiqueta: "Python | Análisis de datos",
+      titulo: 'Arquitectura de Base de Datos Relacional',
+      etiqueta: 'PostgreSQL · PL/pgSQL',
       descripcion:
-        "Pipeline en Python para depurar y analizar una encuesta real de 558 jugadores. Unifica diferencias de formato, detecta y recupera 170 registros desplazados en el Excel original, genera 6 visualizaciones clave y valida el procesamiento mediante pruebas unitarias.",
-      tecnologias: ["Python", "Pandas", "Matplotlib", "Seaborn", "Unittest"],
-      repoUrl: "https://github.com/exe-rios/gaming-retention-analysis"
+        'Modelado relacional completo (DER), scripts DDL y DML, vistas, procedimientos almacenados, triggers de integridad y control de permisos por roles (DCL).',
+      tecnologias: ['PostgreSQL', 'PL/pgSQL', 'SQL', 'Triggers y Vistas'],
+      repoUrl: 'https://github.com/exe-rios/base-de-datos-II',
     },
-    {
-      titulo: "Arquitectura de Base de Datos Relacional",
-      etiqueta: "PostgreSQL | PL/pgSQL",
-      descripcion:
-        "Modelado relacional completo (DER), scripts DDL y DML, vistas, procedimientos almacenados, triggers de integridad y control de permisos por roles (DCL).",
-      tecnologias: ["PostgreSQL", "PL/pgSQL", "SQL", "Triggers y Vistas"],
-      repoUrl: "https://github.com/exe-rios/base-de-datos-II"
-    },
-    {
-      titulo: "Portfolio Web Personal",
-      etiqueta: "Frontend | React",
-      descripcion:
-        "Sitio web personal hecho desde cero con React y Vite para presentar proyectos, stack técnico y descarga de CV actualizado, con diseño responsivo (Mobile First).",
-      tecnologias: ["React", "Vite", "JavaScript", "CSS3", "HTML5"],
-      repoUrl: "https://github.com/exe-rios/mi-porfolio"
-    }
   ];
 
   return (
@@ -54,134 +56,103 @@ export function Proyectos() {
       id="proyectos"
       style={{
         padding: 'clamp(2.5rem, 6vw, 4rem) clamp(1rem, 4vw, 2rem)',
-        maxWidth: '1200px',
+        maxWidth: '1100px',
         margin: '0 auto',
+        position: 'relative',
+        zIndex: 1,
       }}
     >
-      <h2
-        style={{
-          textAlign: 'center',
-          fontSize: 'clamp(1.8rem, 6vw, 2.5rem)',
-          marginBottom: 'clamp(1.75rem, 6vw, 3rem)',
-          color: '#646cff',
-        }}
-      >
-        Mis Proyectos
-      </h2>
+      <h2 className="section-title">Mis Proyectos</h2>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-          gap: '2rem',
-        }}
-      >
-        {listaProyectos.map((proyecto, index) => (
-          <div
-            key={index}
-            className="tarjeta-animada"
-            style={{
-              backgroundColor: '#2a2a2a',
-              padding: 'clamp(1.25rem, 4vw, 2rem)',
-              borderRadius: '12px',
-              border: index === 0 ? '1px solid #646cff' : '1px solid #444',
-              position: 'relative',
-              zIndex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              textAlign: 'left',
-            }}
-          >
-            {proyecto.etiqueta && (
-              <span
-                style={{
-                  alignSelf: 'flex-start',
-                  backgroundColor: index === 0 ? '#646cff33' : '#1a1a1a',
-                  color: index === 0 ? '#a5b4fc' : '#aaa',
-                  border: index === 0 ? '1px solid #646cff' : '1px solid #444',
-                  padding: '0.2rem 0.7rem',
-                  borderRadius: '999px',
-                  fontSize: '0.78rem',
-                  fontWeight: 'bold',
-                  marginBottom: '0.75rem',
-                }}
-              >
-                {proyecto.etiqueta}
+      {/* Tarjeta destacada a ancho completo para BikeSystem */}
+      <article className="tarjeta-animada featured-project-card">
+        <div className="featured-project-content">
+          <span className="project-badge project-badge-featured">
+            {proyectoDestacado.etiqueta}
+          </span>
+
+          <h3 className="project-title project-title-featured">
+            {proyectoDestacado.titulo}
+          </h3>
+
+          <p className="project-desc">{proyectoDestacado.descripcion}</p>
+
+          <div className="project-tech-list">
+            {proyectoDestacado.tecnologias.map((tech, i) => (
+              <span key={i} className="project-tech-pill">
+                {tech}
               </span>
-            )}
+            ))}
+          </div>
 
-            <h3 style={{ fontSize: '1.35rem', marginBottom: '0.8rem', color: '#fff' }}>
-              {proyecto.titulo}
-            </h3>
+          <div className="project-actions">
+            <button
+              type="button"
+              onClick={() => setVideoActivo(proyectoDestacado)}
+              className="btn-primary"
+            >
+              <FaPlayCircle /> Ver Demo (1:10)
+            </button>
+            <a
+              href={proyectoDestacado.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-secondary"
+            >
+              <FaGithub /> Ver en GitHub
+            </a>
+          </div>
+        </div>
 
-            <p style={{ color: '#ccc', lineHeight: '1.6', marginBottom: '1.25rem', flexGrow: 1, fontSize: '0.95rem' }}>
-              {proyecto.descripcion}
-            </p>
+        <button
+          type="button"
+          className="featured-preview-btn"
+          onClick={() => setVideoActivo(proyectoDestacado)}
+          aria-label="Reproducir video demo de BikeSystem"
+        >
+          <img
+            src={proyectoDestacado.previewImg}
+            alt="Captura del tablero Kanban de taller en BikeSystem"
+            className="featured-preview-img"
+            loading="lazy"
+          />
+          <span className="featured-preview-overlay">
+            <span className="featured-play-chip">
+              <FaPlayCircle /> Reproducir demo
+            </span>
+          </span>
+        </button>
+      </article>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1.25rem' }}>
+      {/* Grilla simétrica de 2 columnas para los otros proyectos técnicos */}
+      <div className="secondary-projects-grid">
+        {otrosProyectos.map((proyecto, index) => (
+          <article key={index} className="tarjeta-animada project-card">
+            <span className="project-badge">{proyecto.etiqueta}</span>
+
+            <h3 className="project-title">{proyecto.titulo}</h3>
+
+            <p className="project-desc">{proyecto.descripcion}</p>
+
+            <div className="project-tech-list">
               {proyecto.tecnologias.map((tech, i) => (
-                <span
-                  key={i}
-                  style={{
-                    backgroundColor: '#1a1a1a',
-                    color: '#fff',
-                    padding: '0.28rem 0.75rem',
-                    borderRadius: '20px',
-                    fontSize: '0.8rem',
-                    border: '1px solid #444',
-                  }}
-                >
+                <span key={i} className="project-tech-pill">
                   {tech}
                 </span>
               ))}
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', paddingTop: '0.75rem', borderTop: '1px solid #3a3a3a' }}>
-              {proyecto.demoUrl && (
-                <button
-                  type="button"
-                  onClick={() => setVideoActivo(proyecto)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    padding: '0.5rem 0.95rem',
-                    backgroundColor: '#646cff',
-                    color: '#fff',
-                    borderRadius: '6px',
-                    fontSize: '0.88rem',
-                    fontWeight: 'bold',
-                    border: '1px solid #646cff',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <FaPlayCircle /> Ver Demo
-                </button>
-              )}
-              {proyecto.repoUrl && (
-                <a
-                  href={proyecto.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.45rem',
-                    padding: '0.5rem 0.95rem',
-                    backgroundColor: '#1a1a1a',
-                    color: '#fff',
-                    textDecoration: 'none',
-                    borderRadius: '6px',
-                    fontSize: '0.88rem',
-                    fontWeight: 'bold',
-                    border: '1px solid #555',
-                  }}
-                >
-                  <FaGithub /> Ver en GitHub
-                </a>
-              )}
+            <div className="project-actions">
+              <a
+                href={proyecto.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary"
+              >
+                <FaGithub /> Ver en GitHub
+              </a>
             </div>
-          </div>
+          </article>
         ))}
       </div>
 
@@ -195,7 +166,7 @@ export function Proyectos() {
           style={{
             position: 'fixed',
             inset: 0,
-            backgroundColor: 'rgba(0, 0, 0, 0.82)',
+            backgroundColor: 'rgba(0, 0, 0, 0.84)',
             backdropFilter: 'blur(4px)',
             display: 'flex',
             alignItems: 'center',
@@ -208,7 +179,7 @@ export function Proyectos() {
             onClick={(e) => e.stopPropagation()}
             style={{
               width: '100%',
-              maxWidth: '920px',
+              maxWidth: '940px',
               backgroundColor: '#18181b',
               borderRadius: '14px',
               border: '1px solid #3f3f46',
